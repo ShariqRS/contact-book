@@ -1,7 +1,9 @@
 def sort_contacts(contacts):
-    return sorted(contacts, key=lambda c: c["name"].lower())
+    return sorted(contacts, key=lambda c: c.get("name", "").casefold())
 
 
 def search_contacts(contacts, query):
-    q = query.strip().lower()
-    return [c for c in contacts if q in c["name"].lower()]
+    needle = query.strip().casefold()
+    if not needle:
+        return []
+    return [c for c in contacts if needle in c.get("name", "").casefold()]

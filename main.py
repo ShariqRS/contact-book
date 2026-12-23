@@ -22,10 +22,10 @@ while True:
         print("Saved!")
 
     elif choice == "2":
-        sorted_list = sort_contacts(contacts)
-        if not sorted_list:
+        ordered = sort_contacts(contacts)
+        if not ordered:
             print("Empty.")
-        for c in sorted_list:
+        for c in ordered:
             print(f"{c['name']} | {c['phone']} | {c['email']} | {c['category']}")
 
     elif choice == "3":
